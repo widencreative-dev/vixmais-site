@@ -1,0 +1,212 @@
+{
+  "atualizado_em": "2026-12-16",
+  "imoveis": [
+    {
+      "id": "casa-bosque-dos-ipes",
+      "codigo": "VX-001",
+      "titulo": "Casa não geminada com espaço gourmet e quintal com deck",
+      "tipo": "casa",
+      "finalidade": "venda",
+      "selo": "À venda",
+      "destaque": true,
+      "lancamento": false,
+      "cidade": "Serra",
+      "bairro": "",
+      "condominio": "Cond. Bosque dos Ipês",
+      "area_m2": 350,
+      "quartos": 4,
+      "vagas": 4,
+      "caracteristicas": [
+        "Espaço gourmet",
+        "Quintal com deck"
+      ],
+      "preco": null,
+      "descricao": "",
+      "fotos": [
+        "assets/img/imoveis/bosque-dos-ipes.webp"
+      ],
+      "texto_whatsapp": "a casa no Condomínio Bosque dos Ipês, na Serra"
+    },
+    {
+      "id": "casa-montanha-santa-teresa",
+      "codigo": "VX-002",
+      "titulo": "Casa de montanha com deck e vista para o vale",
+      "tipo": "casa",
+      "finalidade": "venda",
+      "selo": "À venda",
+      "destaque": true,
+      "lancamento": false,
+      "cidade": "Santa Teresa",
+      "bairro": "",
+      "condominio": "Cond. Reserva da Mata",
+      "area_m2": 160,
+      "quartos": 2,
+      "vagas": null,
+      "caracteristicas": [
+        "Deck de 50 m²",
+        "Vista para o vale"
+      ],
+      "preco": 999000,
+      "descricao": "",
+      "fotos": [
+        "assets/img/imoveis/santa-teresa.webp"
+      ],
+      "texto_whatsapp": "a casa de montanha em Santa Teresa (R$ 999.000)"
+    },
+    {
+      "id": "jacuhy-studio-flat",
+      "codigo": "VX-003",
+      "titulo": "Jacuhy Studio & Flat: para morar ou investir",
+      "tipo": "apartamento",
+      "finalidade": "venda",
+      "selo": "Lançamento",
+      "destaque": true,
+      "lancamento": true,
+      "cidade": "Serra",
+      "bairro": "Alphaville Jacuhy",
+      "condominio": "",
+      "area_m2": null,
+      "quartos": null,
+      "vagas": null,
+      "caracteristicas": [
+        "1 e 2 quartos com suíte",
+        "9 plantas"
+      ],
+      "preco": null,
+      "descricao": "",
+      "fotos": [
+        "assets/img/imoveis/jacuhy-studio-flat.webp"
+      ],
+      "texto_whatsapp": "o Jacuhy Studio & Flat, no Alphaville Jacuhy"
+    },
+    {
+      "id": "garden-vista-de-barcelona",
+      "codigo": "VX-004",
+      "titulo": "Apartamento garden com quintal privativo",
+      "tipo": "apartamento",
+      "finalidade": "venda",
+      "selo": "À venda",
+      "destaque": true,
+      "lancamento": false,
+      "cidade": "Serra",
+      "bairro": "",
+      "condominio": "Cond. Vista de Barcelona",
+      "area_m2": 110,
+      "quartos": 3,
+      "vagas": null,
+      "caracteristicas": [
+        "Quintal privativo"
+      ],
+      "preco": 480000,
+      "descricao": "",
+      "fotos": [
+        "assets/img/imoveis/vista-de-barcelona.webp"
+      ],
+      "texto_whatsapp": "o apartamento garden no Vista de Barcelona (R$ 480.000)"
+    },
+    {
+      "id": "apartamento-via-jardins",
+      "codigo": "VX-005",
+      "titulo": "Apartamento mobiliado em andar alto, com varanda",
+      "tipo": "apartamento",
+      "finalidade": "venda",
+      "selo": "Porteira fechada",
+      "destaque": true,
+      "lancamento": false,
+      "cidade": "Serra",
+      "bairro": "",
+      "condominio": "Cond. Via Jardins",
+      "area_m2": 53,
+      "quartos": 2,
+      "vagas": 1,
+      "caracteristicas": [
+        "Mobiliado",
+        "Andar alto",
+        "Varanda"
+      ],
+      "preco": 370000,
+      "descricao": "",
+      "fotos": [
+        "assets/img/imoveis/via-jardins.webp"
+      ],
+      "texto_whatsapp": "o apartamento mobiliado no Via Jardins (R$ 370.000)"
+    },
+    {
+      "id": "sala-ative",
+      "codigo": "VX-006",
+      "titulo": "Sala comercial premium em andar alto, com sol da manhã",
+      "tipo": "comercial",
+      "finalidade": "venda",
+      "selo": "À venda",
+      "destaque": true,
+      "lancamento": false,
+      "cidade": "",
+      "bairro": "",
+      "condominio": "Ative Centro Empresarial",
+      "area_m2": 37,
+      "quartos": null,
+      "vagas": null,
+      "caracteristicas": [
+        "Andar alto",
+        "Sol da manhã"
+      ],
+      "preco": 360000,
+      "descricao": "",
+      "fotos": [
+        "assets/img/imoveis/sala-ative.webp"
+      ],
+      "texto_whatsapp": "a sala comercial no Ative Centro Empresarial (R$ 360.000)"
+    },
+    {
+      "id": "galpao-colinas-de-laranjeiras",
+      "codigo": "VX-007",
+      "titulo": "Galpão perto da BR-101, pronto para receber sua empresa",
+      "tipo": "comercial",
+      "finalidade": "locacao",
+      "selo": "Locação",
+      "destaque": true,
+      "lancamento": false,
+      "cidade": "Serra",
+      "bairro": "Colinas de Laranjeiras",
+      "condominio": "",
+      "area_m2": 170,
+      "quartos": null,
+      "vagas": null,
+      "caracteristicas": [
+        "Perto da BR-101"
+      ],
+      "preco": 5000,
+      "descricao": "",
+      "fotos": [
+        "assets/img/imoveis/galpao-colinas.webp"
+      ],
+      "texto_whatsapp": "o galpão para locação em Colinas de Laranjeiras (R$ 5.000/mês)"
+    },
+    {
+      "id": "lotes-viva-juara",
+      "codigo": "VX-008",
+      "titulo": "Lotes em condomínio fechado com lazer completo",
+      "tipo": "lote",
+      "finalidade": "venda",
+      "selo": "Lotes à venda",
+      "destaque": true,
+      "lancamento": false,
+      "cidade": "Serra",
+      "bairro": "",
+      "condominio": "Viva Juara",
+      "area_m2": null,
+      "quartos": null,
+      "vagas": null,
+      "caracteristicas": [
+        "Condomínio fechado",
+        "Lazer completo"
+      ],
+      "preco": null,
+      "descricao": "",
+      "fotos": [
+        "assets/img/imoveis/viva-juara.webp"
+      ],
+      "texto_whatsapp": "os lotes do condomínio Viva Juara, na Serra"
+    }
+  ]
+}

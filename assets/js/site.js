@@ -133,7 +133,7 @@ const META_PIXEL_ID = "";          // Pixel da Meta, ex.: "123456789012345"
 
   document.addEventListener("click", (ev) => {
     const a = ev.target.closest('a[href^="#"]');
-    if (!a || a.hasAttribute("data-abrir-especialista")) return; // esse botão abre o painel no hero
+    if (!a) return;
     const id = a.getAttribute("href");
     if (id === "#" || id.length < 2) return;
     const alvo = id === "#inicio" ? 0 : document.getElementById(id.slice(1));
@@ -361,6 +361,46 @@ const META_PIXEL_ID = "";          // Pixel da Meta, ex.: "123456789012345"
      CARROSSEL DE IMÓVEIS: setas, pontos e avanço automático
      (pausa no hover/toque/foco e fora da tela; sem avanço com movimento reduzido)
      ======================================================= */
+  /* =======================================================
+     IMÓVEIS EM DESTAQUE: o carrossel lê os imóveis com
+     "destaque": true do mesmo arquivo da página de imóveis.
+     Os cartões escritos no HTML ficam como reserva (sem JS,
+     buscadores, ou se o arquivo não carregar).
+     ======================================================= */
+  const FONTE_IMOVEIS = "assets/data/imoveis.json";
+  // ordem do arquivo: o 1º destaque vai para a foto grande, o 2º e o 3º para os cartões
+  const principalIm = $("[data-im-principal]");
+  const gradeIm = $("[data-im-grade]");
+  if (principalIm && gradeIm) {
+    const esc = (s) => String(s ?? "").replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]);
+    const conteudo = (m, grande) => {
+      const nome = m.condominio || m.bairro || m.titulo;
+      const lugar = m.cidade ? `${m.cidade}/ES` : "";
+      const selo = m.selo ? `<span class="im-status${m.lancamento ? " im-status-destaque" : ""}${m.finalidade === "locacao" ? " im-status-locacao" : ""}">${esc(m.selo)}</span>` : "";
+      return `<a class="im-abrir" href="imoveis.html?imovel=${encodeURIComponent(m.id)}" aria-label="Ver fotos e detalhes: ${esc(m.titulo)}">
+            <img src="${esc(m.fotos[0])}" width="640" height="793" loading="lazy" decoding="async" alt="${esc(m.foto_alt || m.titulo)}">
+            ${selo}
+            <span class="im-overlay"><span class="im-nome">${esc(nome)}</span>${lugar ? `<span class="im-cidade">${esc(lugar)}</span>` : ""}</span>
+            ${grande ? `<span class="im-ver">Ver imóvel <svg class="i" aria-hidden="true"><use href="#i-seta"/></svg></span>` : `<span class="im-mais" aria-hidden="true"><svg class="i"><use href="#i-mais"/></svg></span>`}
+          </a>`;
+    };
+    fetch(FONTE_IMOVEIS, { cache: "no-cache" })
+      .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
+      .then((d) => {
+        const lista = (Array.isArray(d) ? d : d.imoveis || [])
+          .filter((m) => m && m.id && m.ativo !== false && m.destaque === true && (m.fotos || [])[0]);
+        if (!lista.length) return; // nenhum destaque marcado: mantém o que está no HTML
+        const [primeiro, ...resto] = lista;
+        const legenda = $("figcaption", principalIm);
+        principalIm.innerHTML = conteudo(primeiro, true);
+        if (legenda) principalIm.appendChild(legenda);
+        const cta = $(".im-card-cta", gradeIm);
+        gradeIm.innerHTML = resto.slice(0, 2).map((m) => `<article class="im-card" data-tipo="${esc(m.tipo)}">${conteudo(m, false)}</article>`).join("");
+        if (cta) gradeIm.appendChild(cta);
+      })
+      .catch(() => {});
+  }
+
   $$(".carrossel").forEach((carrossel) => {
     const trilha = $("[data-trilha]", carrossel);
     if (!trilha) return;
@@ -579,67 +619,40 @@ const META_PIXEL_ID = "";          // Pixel da Meta, ex.: "123456789012345"
   }));
 
   /* =======================================================
-     BUSCA RÁPIDA: abre o WhatsApp com o pedido pronto
+     DIVISÓRIA ENTRE SEÇÕES: onde a cor de fundo muda, a seção
+     de cima "escorre" numa aba curva com uma seta no centro.
+     A cor é lida da própria página, então acompanha o CSS.
      ======================================================= */
-  const busca = $("[data-busca]");
-  if (busca) {
-    busca.addEventListener("submit", (ev) => {
-      ev.preventDefault();
-      const obj = (busca.elements.objetivo.value || "comprar");
-      const tipo = busca.elements.tipo.value;
-      const local = busca.elements.local.value.trim();
-      let msg;
-      if (obj === "vender") {
-        msg = `Olá! Vim pelo site da Vix+ e quero vender ${tipo ? "meu imóvel (" + tipo.toLowerCase() + ")" : "meu imóvel"}${local ? " em " + local : ""}. Podem me ajudar?`;
-      } else {
-        msg = `Olá! Vim pelo site da Vix+ e quero ${obj} ${tipo ? "um imóvel do tipo " + tipo.toLowerCase() : "um imóvel"}${local ? " em " + local : ""}. Pode me enviar opções?`;
+  (() => {
+    const fundo = (el) => {
+      for (let e = el; e; e = e.parentElement) {
+        const c = getComputedStyle(e).backgroundColor;
+        if (c && !/rgba\(0, 0, 0, 0\)|transparent/.test(c)) return c;
       }
-      rastrear("whatsapp");
-      window.open(linkWa(msg), "_blank", "noopener");
+      return "rgb(255, 255, 255)";
+    };
+    const claro = (rgb) => {
+      const [r, g, b] = (rgb.match(/\d+(\.\d+)?/g) || [255, 255, 255]).map(Number);
+      return 0.2126 * r + 0.7152 * g + 0.0722 * b > 140;
+    };
+    const blocos = $$("main > section, body > section, body > footer").filter((el, i, a) => a.indexOf(el) === i);
+    blocos.forEach((atual, i) => {
+      const anterior = blocos[i - 1];
+      if (!anterior || anterior.matches(".hero")) return; // o hero é foto: sem aba
+      const cor = fundo(anterior);
+      if (cor === fundo(atual)) return;
+      if (getComputedStyle(atual).position === "static") atual.style.position = "relative";
+      const aba = document.createElement("button");
+      aba.type = "button";
+      aba.className = "divisa" + (claro(cor) ? "" : " divisa-escura");
+      aba.tabIndex = -1; // atalho só para o mouse; o teclado já percorre a página
+      aba.setAttribute("aria-hidden", "true");
+      aba.style.color = cor;
+      aba.innerHTML = '<svg class="divisa-forma" viewBox="0 0 120 30" preserveAspectRatio="none"><path d="M0 0C22 0 32 30 60 30S98 0 120 0Z" fill="currentColor"/></svg><svg class="divisa-seta" viewBox="0 0 24 24"><path d="m7 10 5 5 5-5" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg>';
+      aba.addEventListener("click", () => irPara(atual));
+      atual.prepend(aba);
     });
-  }
-
-  /* =======================================================
-     "BUSCAR IMÓVEIS": a busca entra no lugar do Thiago no hero
-     (o envio é o da BUSCA RÁPIDA, mais abaixo)
-     ======================================================= */
-  const painelEsp = $("[data-especialista]");
-  const visualHero = $(".hero-visual");
-  const botoesEsp = $$("[data-abrir-especialista]");
-  if (painelEsp && visualHero && botoesEsp.length) {
-    let origem = null;
-    const lento = () => !window.matchMedia("(prefers-reduced-motion: reduce)").matches;
-    const abrir = (btn) => {
-      if (!painelEsp.hidden) { $("input:checked", painelEsp).focus(); return; }
-      origem = btn;
-      botoesEsp.forEach((b) => b.setAttribute("aria-expanded", "true"));
-      const mostrar = () => {
-        visualHero.hidden = true;
-        painelEsp.classList.add("entrando");
-        painelEsp.hidden = false;
-        requestAnimationFrame(() => requestAnimationFrame(() => painelEsp.classList.remove("entrando")));
-        $("input:checked", painelEsp).focus({ preventScroll: true });
-        // no celular o painel fica abaixo do texto: rola até ele
-        if (window.innerWidth < 960) irPara(painelEsp);
-      };
-      if (lento()) { visualHero.classList.add("saindo"); setTimeout(mostrar, 380); } else mostrar();
-    };
-    const fechar = () => {
-      if (painelEsp.hidden) return;
-      botoesEsp.forEach((b) => b.setAttribute("aria-expanded", "false"));
-      const voltar = () => {
-        painelEsp.hidden = true;
-        visualHero.hidden = false;
-        requestAnimationFrame(() => requestAnimationFrame(() => visualHero.classList.remove("saindo")));
-        if (origem) origem.focus({ preventScroll: true });
-      };
-      if (lento()) { painelEsp.classList.add("entrando"); setTimeout(() => { painelEsp.classList.remove("entrando"); voltar(); }, 380); } else voltar();
-    };
-    botoesEsp.forEach((b) => b.addEventListener("click", (ev) => { ev.preventDefault(); abrir(b); }));
-    $("[data-fechar-especialista]", painelEsp).addEventListener("click", fechar);
-    painelEsp.addEventListener("keydown", (ev) => { if (ev.key === "Escape") fechar(); });
-
-  }
+  })();
 
   /* =======================================================
      IMAGENS QUE AINDA NÃO EXISTEM → placeholder com o nome

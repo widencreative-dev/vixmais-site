@@ -10,4 +10,10 @@
     <image:image><image:loc>https://vixmaisimoveis.com.br/assets/img/imoveis/santa-teresa.webp</image:loc></image:image>
     <image:image><image:loc>https://vixmaisimoveis.com.br/assets/img/imoveis/jacuhy-studio-flat.webp</image:loc></image:image>
   </url>
+  <url>
+    <loc>https://vixmaisimoveis.com.br/imoveis.html</loc>
+    <lastmod>2026-12-16</lastmod>
+    <changefreq>weekly</changefreq>
+    <priority>0.9</priority>
+  </url>
 </urlset>

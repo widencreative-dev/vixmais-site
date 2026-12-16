@@ -1,0 +1,233 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Imóveis disponíveis | Vix+ Negócios Imobiliários · Serra/ES</title>
+<meta name="description" content="Casas, apartamentos, salas comerciais, galpões e lotes da Vix+ Negócios Imobiliários na Serra e na Grande Vitória. Filtre por cidade, bairro e tipo de imóvel.">
+<meta name="robots" content="index, follow, max-image-preview:large">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://vixmaisimoveis.com.br/imoveis.html">
+<meta property="og:type" content="website">
+<meta property="og:locale" content="pt_BR">
+<meta property="og:site_name" content="Vix+ Negócios Imobiliários">
+<meta property="og:title" content="Imóveis disponíveis | Vix+ Negócios Imobiliários">
+<meta property="og:description" content="Filtre por cidade, bairro e tipo de imóvel e fale direto com um corretor.">
+<meta property="og:url" content="https://vixmaisimoveis.com.br/imoveis.html">
+<meta property="og:image" content="https://vixmaisimoveis.com.br/assets/img/og-image.jpg">
+<link rel="icon" href="favicon.ico?v=3" sizes="any">
+<link rel="icon" type="image/png" sizes="32x32" href="assets/img/favicon-32.png?v=3">
+<link rel="apple-touch-icon" href="assets/img/apple-touch-icon.png?v=3">
+<link rel="preload" href="assets/fonts/raleway-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/roboto-var.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" as="image" href="assets/img/hero-casa-entardecer-1200.webp" imagesrcset="assets/img/hero-casa-entardecer-800.webp 800w, assets/img/hero-casa-entardecer-1200.webp 1200w, assets/img/hero-casa-entardecer.webp 1672w" imagesizes="100vw">
+<link rel="preload" href="assets/data/imoveis.json" as="fetch" type="application/json" crossorigin>
+<script>document.documentElement.classList.add('js');</script>
+<style>html.lenis,html.lenis body{height:auto}.lenis.lenis-smooth [data-lenis-prevent]{overscroll-behavior:contain}.lenis.lenis-stopped{overflow:clip}.lenis.lenis-smooth iframe{pointer-events:none}</style>
+<link rel="stylesheet" href="assets/css/site.min.css?v=21a22f1d">
+</head>
+<body class="pagina-imoveis">
+<a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <defs>
+    <!-- o "+" do logotipo Vix+ (vetorizado do arquivo "icone da logo sem preenchimento") -->
+    <symbol id="simbolo" viewBox="0 0 227.4 227.2"><path fill="currentColor" d="M227.3 114.6 L227.3 151.8 L225.2 152.5 L153.5 152.5 L153.3 152.7 L153.3 157.2 L153.8 180.8 L153.2 192.8 L152.3 199.7 L150.7 206.6 L149.3 210.3 L147.3 214.2 L145.0 217.6 L142.3 220.3 L138.3 223.2 L135.8 224.3 L132.5 225.2 L125.2 226.4 L117.6 227.0 L108.3 227.2 L76.4 226.7 L75.7 226.5 L75.1 224.9 L75.1 222.8 L75.1 153.6 L74.9 152.5 L27.0 152.4 L22.8 151.9 L19.9 151.2 L17.7 150.3 L14.2 148.4 L11.1 146.0 L7.5 141.8 L4.8 137.4 L2.9 133.3 L1.0 126.5 L0.2 121.4 L0.0 114.6 L0.0 99.5 L0.7 78.2 L2.7 77.5 L75.0 75.3 L75.2 32.3 L75.5 28.7 L76.5 24.6 L77.7 21.3 L80.0 17.2 L83.4 13.0 L88.2 9.2 L90.5 7.7 L94.1 6.0 L99.4 3.9 L108.3 1.7 L115.5 0.7 L123.0 0.1 L128.8 0.0 L136.0 0.0 L150.5 1.0 L151.6 1.2 L152.2 2.7 L153.4 75.2 L157.9 75.3 L183.0 74.8 L194.3 75.2 L200.4 75.9 L204.8 76.8 L208.9 78.1 L212.3 79.7 L215.8 81.9 L218.8 84.4 L222.5 88.7 L225.2 93.1 L226.7 97.3 L227.4 101.5Z"/></symbol>
+    <symbol id="i-seta" viewBox="0 0 24 24"><path d="M7 17 17 7M8 7h9v9" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-check" viewBox="0 0 24 24"><path d="m5 12.5 4.5 4.5L19 7.5" fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-whats" viewBox="0 0 24 24"><path fill="currentColor" d="M12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2Zm0 18.2a8.2 8.2 0 0 1-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2Zm4.5-6.1c-.2-.1-1.5-.7-1.7-.8-.2-.1-.4-.1-.6.1l-.8 1c-.1.2-.3.2-.5.1a6.7 6.7 0 0 1-3.3-2.9c-.3-.4.2-.4.7-1.4.1-.2 0-.3 0-.4l-.8-1.8c-.2-.5-.4-.4-.6-.4h-.5a1 1 0 0 0-.7.3 3 3 0 0 0-.9 2.2 5.2 5.2 0 0 0 1.1 2.7 11.8 11.8 0 0 0 4.5 4c1.7.7 2.3.8 3.2.6.5-.1 1.5-.6 1.7-1.2.2-.6.2-1.1.2-1.2-.1-.1-.2-.2-.5-.3Z"/></symbol>
+    <symbol id="i-insta" viewBox="0 0 24 24"><rect x="3" y="3" width="18" height="18" rx="5" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="12" cy="12" r="4.2" fill="none" stroke="currentColor" stroke-width="2"/><circle cx="17.4" cy="6.6" r="1.2" fill="currentColor"/></symbol>
+    <symbol id="i-face" viewBox="0 0 24 24"><path fill="currentColor" d="M13.5 22v-8h2.7l.4-3.2h-3.1V8.8c0-.9.3-1.5 1.6-1.5h1.6V4.4c-.3 0-1.3-.1-2.4-.1-2.4 0-4 1.4-4 4.1v2.4H7.6V14h2.7v8h3.2Z"/></symbol>
+    <symbol id="i-mail" viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="3" fill="none" stroke="currentColor" stroke-width="2"/><path d="m4 7 8 6 8-6" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-pin" viewBox="0 0 24 24"><path d="M12 21s7-6.1 7-11.5A7 7 0 0 0 5 9.5C5 14.9 12 21 12 21Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/><circle cx="12" cy="9.5" r="2.5" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-relogio" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-tel" viewBox="0 0 24 24"><path d="M5.5 3.5h3l2 5-2.4 1.6a11.5 11.5 0 0 0 5.8 5.8l1.6-2.4 5 2v3a2 2 0 0 1-2 2A16.5 16.5 0 0 1 3.5 5.5a2 2 0 0 1 2-2Z" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/></symbol>
+    <symbol id="i-mais" viewBox="0 0 24 24"><path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></symbol>
+    <symbol id="i-area" viewBox="0 0 24 24"><path d="M4 9V4h5M20 9V4h-5M4 15v5h5M20 15v5h-5" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-cama" viewBox="0 0 24 24"><path d="M3 19V6M3 14h18v5M21 14v-1.5a3 3 0 0 0-3-3h-7V14" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="7" cy="11" r="1.8" fill="none" stroke="currentColor" stroke-width="2"/></symbol>
+    <symbol id="i-carro" viewBox="0 0 24 24"><path d="M4 16.5V13l2-5.5h12l2 5.5v3.5M4 16.5h16M6 16.5V19M18 16.5V19M4 13h16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></symbol>
+    <symbol id="i-estrela" viewBox="0 0 24 24"><path fill="currentColor" d="m12 2.8 2.8 5.9 6.4.8-4.7 4.4 1.2 6.4L12 17.2l-5.7 3.1 1.2-6.4-4.7-4.4 6.4-.8Z"/></symbol>
+    <symbol id="i-busca" viewBox="0 0 24 24"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m16 16 4.5 4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></symbol>
+    <!-- "G" do Google em 4 cores (selo das avaliações) -->
+    <symbol id="i-google" viewBox="0 0 48 48"><path fill="#4285F4" d="M45.12 24.5c0-1.56-.14-3.06-.4-4.5H24v8.51h11.84c-.51 2.75-2.06 5.08-4.39 6.64v5.52h7.11c4.16-3.83 6.56-9.47 6.56-16.17z"/><path fill="#34A853" d="M24 46c5.94 0 10.92-1.97 14.56-5.33l-7.11-5.52c-1.97 1.32-4.49 2.1-7.45 2.1-5.73 0-10.58-3.87-12.3-9.07H4.34v5.7C7.96 41.07 15.4 46 24 46z"/><path fill="#FBBC05" d="M11.7 28.18C11.26 26.86 11 25.45 11 24s.26-2.86.7-4.18v-5.7H4.34C2.85 17.09 2 20.45 2 24s.85 6.91 2.34 9.88l7.36-5.7z"/><path fill="#EA4335" d="M24 10.75c3.23 0 6.13 1.11 8.41 3.29l6.31-6.31C34.91 4.18 29.93 2 24 2 15.4 2 7.96 6.93 4.34 14.12l7.36 5.7c1.72-5.2 6.57-9.07 12.3-9.07z"/></symbol>
+    <!-- ícones grandes dos serviços -->
+    <symbol id="s-avaliacao" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M8 30 30 12l22 18"/><path d="M14 25v25h16"/><path d="M24 50V38h8"/><circle cx="44" cy="44" r="9"/><path d="m50.5 50.5 6 6"/></g></symbol>
+    <symbol id="s-marketing" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M10 26v12h8l20 10V16L18 26Z"/><path d="m18 38 4 12h6l-3-11"/><path d="M46 25a9 9 0 0 1 0 14"/><path d="M51 19a17 17 0 0 1 0 26"/></g></symbol>
+    <symbol id="s-negociacao" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><circle cx="20" cy="32" r="10"/><circle cx="20" cy="32" r="3"/><path d="M30 32h26M48 32v9M55 32v6"/></g></symbol>
+    <symbol id="s-documento" viewBox="0 0 64 64"><g fill="none" stroke="currentColor" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M16 8h22l12 12v36H16Z"/><path d="M38 8v12h12"/><path d="M23 31h20M23 39h20M23 47h10"/><path d="m36 47 3 3 6-7"/></g></symbol>
+  </defs>
+</svg>
+
+<header class="topo compacto" data-topo>
+  <div class="topo-inner">
+    <a class="marca" href="index.html" aria-label="Vix+ Negócios Imobiliários, voltar ao início">
+      <img src="assets/img/logo-vix-escuro-140.webp?v=3" srcset="assets/img/logo-vix-escuro-140.webp?v=3 140w, assets/img/logo-vix-escuro-280.webp?v=3 280w" sizes="92px" alt="Vix+ Negócios Imobiliários" width="140" height="64">
+    </a>
+    <nav class="menu" id="menu" aria-label="Principal">
+      <a href="index.html#sobre">A Vix+</a>
+      <a href="imoveis.html" aria-current="page">Imóveis</a>
+      <a href="index.html#servicos">Serviços</a>
+      <a href="index.html#como-funciona">Como funciona</a>
+      <a href="index.html#depoimentos">Depoimentos</a>
+      <a href="index.html#contato">Contato</a>
+      <a class="btn btn-ouro menu-cta" href="https://wa.me/5527998052457" target="_blank" rel="noopener" data-whats-msg="Olá! Vim pela página de imóveis da Vix+ e quero falar com um corretor." data-conversao="whatsapp">Fale com um corretor <svg class="i" aria-hidden="true"><use href="index.html#i-seta"/></svg></a>
+    </nav>
+    <a class="btn btn-ouro btn-p topo-cta" href="https://wa.me/5527998052457" target="_blank" rel="noopener" data-whats-msg="Olá! Vim pela página de imóveis da Vix+ e quero falar com um corretor." data-conversao="whatsapp">Fale com um corretor <svg class="i" aria-hidden="true"><use href="index.html#i-seta"/></svg></a>
+    <button class="hamburguer" type="button" aria-label="Abrir menu" aria-expanded="false" aria-controls="menu">
+      <span></span><span></span><span></span>
+    </button>
+  </div>
+</header>
+
+<main id="conteudo">
+
+<section class="busca-topo">
+  <img class="busca-topo-foto" src="assets/img/hero-casa-entardecer-1200.webp" srcset="assets/img/hero-casa-entardecer-800.webp 800w, assets/img/hero-casa-entardecer-1200.webp 1200w, assets/img/hero-casa-entardecer.webp 1672w" sizes="100vw" width="1672" height="941" alt="" fetchpriority="high">
+  <div class="container busca-topo-inner">
+    <nav class="trilha-nav" aria-label="Você está em"><a href="index.html">Início</a><span aria-hidden="true">/</span><span aria-current="page">Imóveis</span></nav>
+    <h1 class="busca-topo-titulo">Encontre o seu <em>próximo imóvel.</em></h1>
+
+    <!-- BUSCA: pretensão (Comprar, Alugar, Novos, Código), tipo, texto livre -->
+    <form class="buscador" data-filtros role="search" aria-label="Buscar imóveis">
+      <div class="bd-campo bd-pretensao" data-dropdown>
+        <button type="button" class="bd-gatilho" id="bd-pretensao" aria-haspopup="listbox" aria-expanded="false" aria-controls="bd-pretensao-lista">
+          <span class="bd-texto"><span class="bd-rotulo">Pretensão</span><span class="bd-valor">Comprar</span></span><svg class="bd-seta" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="bd-lista" id="bd-pretensao-lista" role="listbox" aria-labelledby="bd-pretensao" tabindex="-1" hidden>
+          <li role="option" data-value="venda" aria-selected="true">Comprar</li>
+          <li role="option" data-value="locacao">Alugar</li>
+          <li role="option" data-value="novos">Novos</li>
+          <li role="option" data-value="codigo">Código</li>
+        </ul>
+        <input type="hidden" name="pretensao" value="venda">
+      </div>
+
+      <div class="bd-campo bd-tipo" data-dropdown>
+        <button type="button" class="bd-gatilho" id="bd-tipo" aria-haspopup="listbox" aria-expanded="false" aria-controls="bd-tipo-lista">
+          <svg class="bd-icone" viewBox="0 0 24 24" aria-hidden="true"><path d="M4 21V5.5L11 3v18M11 8h6.5L20 10.5V21M7 8h1M7 12h1M7 16h1M14 13h3M14 17h3M2.5 21h19" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg>
+          <span class="bd-texto"><span class="bd-valor bd-vazio">Tipo imóvel</span></span><svg class="bd-seta" viewBox="0 0 24 24" aria-hidden="true"><path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/></svg>
+        </button>
+        <ul class="bd-lista" id="bd-tipo-lista" role="listbox" aria-labelledby="bd-tipo" tabindex="-1" hidden>
+          <li role="option" data-value="" aria-selected="true">Todos os tipos</li>
+        </ul>
+        <input type="hidden" name="tipo" value="">
+      </div>
+
+      <div class="bd-campo bd-busca-wrap">
+        <label class="bd-busca">
+          <svg class="bd-icone" viewBox="0 0 24 24" aria-hidden="true"><circle cx="11" cy="11" r="6.5" fill="none" stroke="currentColor" stroke-width="2.2"/><path d="m16 16 4.5 4.5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg>
+          <span class="sr">Buscar</span>
+          <input name="q" type="search" autocomplete="off" placeholder="Digite condomínio, região, bairro ou cidade" enterkeyhint="search"
+                 role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="bd-sugestoes">
+        </label>
+        <!-- sugestões: cidades, bairros e condomínios cadastrados (montadas pelo imoveis.js) -->
+        <ul class="bd-lista bd-sugestoes" id="bd-sugestoes" role="listbox" aria-label="Sugestões" hidden></ul>
+      </div>
+
+      <button type="submit" class="btn btn-ouro bd-enviar">Encontrar imóvel</button>
+    </form>
+    <button type="button" class="bd-codigo" data-busca-codigo>Busca por código</button>
+  </div>
+</section>
+
+<section class="secao lista" aria-label="Resultados">
+  <div class="container">
+    <div class="lista-barra">
+      <p class="lista-contagem" data-contagem aria-live="polite">Carregando imóveis…</p>
+      <!-- refinar: as cidades e os bairros saem dos imóveis cadastrados -->
+      <form class="refinar" data-refinar aria-label="Refinar resultados">
+        <label class="fl-campo"><span>Cidade</span>
+          <span class="select fl-select"><select name="cidade"><option value="">Todas as cidades</option></select></span>
+        </label>
+        <label class="fl-campo"><span>Bairro</span>
+          <span class="select fl-select"><select name="bairro"><option value="">Todos os bairros</option></select></span>
+        </label>
+        <label class="fl-campo"><span>Ordenar</span>
+          <span class="select fl-select"><select name="ordem">
+            <option value="">Destaques primeiro</option>
+            <option value="menor">Menor preço</option>
+            <option value="maior">Maior preço</option>
+          </select></span>
+        </label>
+        <button type="button" class="fl-limpar" data-limpar-tudo hidden>Limpar filtros</button>
+      </form>
+    </div>
+    <div class="lista-grade" data-lista></div>
+
+    <div class="lista-vazia" data-vazio hidden>
+      <svg class="imovel-cta-simbolo" viewBox="0 0 100 100" aria-hidden="true"><use href="#simbolo"/></svg>
+      <h2>Nenhum imóvel com esses filtros.</h2>
+      <p>Temos outras opções em carteira, algumas exclusivas. Conte o que você procura e um corretor envia opções sob medida.</p>
+      <div class="botoes">
+        <a class="btn btn-ouro" href="https://wa.me/5527998052457" target="_blank" rel="noopener" data-whats-vazio data-conversao="whatsapp">Pedir opções no WhatsApp <svg class="i" aria-hidden="true"><use href="#i-whats"/></svg></a>
+        <button type="button" class="btn btn-vazado" data-limpar>Limpar filtros</button>
+      </div>
+    </div>
+
+    <noscript><p class="lista-contagem">Para ver os imóveis, ative o JavaScript do navegador ou <a href="https://wa.me/5527998052457">fale com um corretor no WhatsApp</a>.</p></noscript>
+    <p class="imoveis-aviso">Valores e disponibilidade sujeitos a alteração. Confirme com um corretor.</p>
+  </div>
+</section>
+
+<section class="lista-cta">
+  <div class="container lista-cta-caixa">
+    <div>
+      <h2>Não encontrou o que procura?</h2>
+      <p>Diga o tipo, a região e a faixa de valor. Um corretor da Vix+ responde pelo WhatsApp, de segunda a sexta, das 8h às 17h.</p>
+    </div>
+    <a class="btn btn-ouro" href="https://wa.me/5527998052457" target="_blank" rel="noopener" data-whats-msg="Olá! Vim pela página de imóveis da Vix+ e não encontrei o que procuro. Podem me ajudar?" data-conversao="whatsapp">Falar com um corretor <svg class="i" aria-hidden="true"><use href="#i-whats"/></svg></a>
+  </div>
+</section>
+
+<!-- janela com fotos e detalhes do imóvel (preenchida pelo imoveis.js) -->
+<dialog class="im-janela" aria-label="Detalhes do imóvel">
+  <div class="im-janela-caixa">
+    <button type="button" class="im-janela-fechar" data-fechar-janela aria-label="Fechar"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 6l12 12M18 6 6 18" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/></svg></button>
+    <div class="im-janela-foto galeria" data-galeria></div>
+    <div class="im-janela-info" data-info></div>
+  </div>
+</dialog>
+
+</main>
+
+<footer class="rodape">
+  <div class="container rodape-grade">
+    <div class="rodape-sobre">
+      <img src="assets/img/logo-vix-280.webp?v=3" alt="Vix+ Negócios Imobiliários" width="280" height="128" loading="lazy">
+      <p>A Vix+ Negócios Imobiliários é uma imobiliária da Serra/ES especializada em imóveis residenciais de alto padrão, comerciais e industriais, com assessoria completa na compra, venda e locação.</p>
+      <div class="redes">
+        <a href="https://www.instagram.com/vixnegocios" target="_blank" rel="noopener" aria-label="Instagram da Vix+"><svg><use href="index.html#i-insta"/></svg></a>
+        <a href="https://www.facebook.com/vixnegociosimobiliarios" target="_blank" rel="noopener" aria-label="Facebook da Vix+"><svg><use href="index.html#i-face"/></svg></a>
+      </div>
+    </div>
+    <nav class="rodape-col" aria-label="Navegação do rodapé">
+      <p class="rodape-titulo">Navegação</p>
+      <a href="imoveis.html">Todos os imóveis</a>
+      <a href="index.html#servicos">Serviços</a>
+      <a href="index.html#anunciar">Anunciar meu imóvel</a>
+      <a href="index.html#como-funciona">Como funciona</a>
+    </nav>
+    <div class="rodape-col">
+      <p class="rodape-titulo">Contato</p>
+      <a href="https://wa.me/5527998052457" target="_blank" rel="noopener" data-conversao="whatsapp"><svg class="i" aria-hidden="true"><use href="index.html#i-whats"/></svg>(27) 99805-2457 · Thiago Libardi</a>
+      <a href="tel:+5527996882711"><svg class="i" aria-hidden="true"><use href="index.html#i-tel"/></svg>(27) 99688-2711 · Vix+</a>
+      <a href="mailto:Libardiimoveis@gmail.com"><svg class="i" aria-hidden="true"><use href="index.html#i-mail"/></svg>Libardiimoveis@gmail.com</a>
+      <span><svg class="i" aria-hidden="true"><use href="index.html#i-relogio"/></svg>Segunda a sexta, das 8h às 17h</span>
+      <span><svg class="i" aria-hidden="true"><use href="index.html#i-pin"/></svg>Av. Norte Sul, 6700, anexo ao Posto Colina<br>Colina de Laranjeiras, Serra/ES</span>
+    </div>
+  </div>
+  <div class="container rodape-base">
+    <p>© <span data-ano>2026</span> Vix+ Negócios Imobiliários · Thiago Libardi, CRECI 11927</p>
+    <p>Site por <a href="https://widencreative.com/" target="_blank" rel="noopener">Widen</a> · <a href="#conteudo">Voltar ao topo ↑</a></p>
+  </div>
+</footer>
+
+<!-- BOTÃO FLUTUANTE DE WHATSAPP -->
+<a class="whats-flutuante" href="https://wa.me/5527998052457" target="_blank" rel="noopener" aria-label="Falar com a Vix+ no WhatsApp" data-whats-msg="Olá! Vim pelo site da Vix+ e quero falar com um corretor." data-conversao="whatsapp">
+  <span class="whats-onda" aria-hidden="true"></span>
+  <svg aria-hidden="true"><use href="#i-whats"/></svg>
+</a>
+
+<script src="assets/js/imoveis.min.js?v=d52122bf" defer></script>
+</body>
+</html>

@@ -1,0 +1,8 @@
+{
+  "cleanUrls": false,
+  "rewrites": [
+    { "source": "/", "destination": "/index.html" },
+    { "source": "/imoveis", "destination": "/imoveis.html" },
+    { "source": "/layout-2", "destination": "/layout-2.html" }
+  ]
+}
