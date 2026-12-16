@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "low-contrast",
+        "value": "*",
+        "files": [
+          "layout-2.html"
+        ],
+        "createdAt": "2026-12-16T19:06:33.372Z",
+        "reason": "Claude triage 2026-12-16: remaining hits are white text on glass over hero/card photos and on the dark contact card; detector blends the rgba glass onto the cream page bg and ignores the image/dark gradient behind it. Real issues (property card glass, gold small text, caption) were fixed in layout-2.css."
+      }
+    ]
+  }
+}

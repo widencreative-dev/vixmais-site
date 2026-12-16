@@ -1,0 +1,6 @@
+# arquivos locais
+.impeccable/config.local.json
+node_modules/
+.DS_Store
+Thumbs.db
+.impeccable/hook.cache.json

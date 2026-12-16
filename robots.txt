@@ -1,0 +1,14 @@
+User-agent: *
+Allow: /
+
+# Robôs de IA (ChatGPT, Claude, Perplexity, Gemini) podem ler o site e o resumo em /llms.txt
+User-agent: GPTBot
+Allow: /
+User-agent: ClaudeBot
+Allow: /
+User-agent: PerplexityBot
+Allow: /
+User-agent: Google-Extended
+Allow: /
+
+Sitemap: https://vixmaisimoveis.com.br/sitemap.xml
