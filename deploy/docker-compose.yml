@@ -1,6 +1,6 @@
 # VPS da Widen: /opt/vixmais/docker-compose.yml
-# Sem domínio por enquanto: só abre em 127.0.0.1:8003 (acesso por túnel SSH).
-# Para publicar com HTTPS, crie o DNS, descomente os labels do Traefik e rode: docker compose up -d
+# Link de demonstração sem DNS: https://vix.2-24-99-60.sslip.io (noindex). Também abre em 127.0.0.1:8003.
+# Com domínio próprio: troque o Host(...) do router e rode: docker compose up -d
 services:
   vixmais:
     build: .
@@ -13,12 +13,14 @@ services:
     ports:
       - "127.0.0.1:8003:80"
     mem_limit: 256m
-    # labels:
-    #   - traefik.enable=true
-    #   - traefik.http.routers.vixmais.rule=Host(`vix.widencreative.com`)
-    #   - traefik.http.routers.vixmais.entrypoints=websecure
-    #   - traefik.http.routers.vixmais.tls.certResolver=letsencrypt
-    #   - traefik.http.services.vixmais.loadbalancer.server.port=80
+    labels:
+      - traefik.enable=true
+      - traefik.http.routers.vixmais.rule=Host(`vix.2-24-99-60.sslip.io`)
+      - traefik.http.routers.vixmais.entrypoints=websecure
+      - traefik.http.routers.vixmais.tls.certResolver=letsencrypt
+      - traefik.http.routers.vixmais.middlewares=vixmais-noindex
+      - traefik.http.middlewares.vixmais-noindex.headers.customresponseheaders.X-Robots-Tag=noindex, nofollow
+      - traefik.http.services.vixmais.loadbalancer.server.port=80
     networks:
       - WDNNET
 networks:
