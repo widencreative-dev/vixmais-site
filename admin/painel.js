@@ -8,7 +8,7 @@
   "use strict";
 
   const app = document.getElementById("app");
-  const API = "/admin/api.php";
+  const API = "api.php";
   const TIPOS = { casa: "Casa", apartamento: "Apartamento", comercial: "Comercial e industrial", lote: "Lote ou terreno" };
   const FINALIDADES = { venda: "Venda", locacao: "Locação" };
   const SELOS = ["À venda", "Locação", "Lançamento", "Oportunidade", "Porteira fechada", "Exclusivo"];
@@ -26,7 +26,7 @@
   const $$ = (s, el = document) => Array.from(el.querySelectorAll(s));
   const chave = (s) => String(s ?? "").normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/\s+/g, " ").trim().toLowerCase();
   const unicos = (arr) => Array.from(new Set(arr.filter(Boolean))).sort((a, b) => a.localeCompare(b, "pt-BR"));
-  const foto = (f) => (/^https?:\/\//.test(f) ? f : "../" + f);
+  const foto = (f) => "../" + f;
   function distancia(a, b) { // Levenshtein, para avisar de "Sera" x "Serra"
     const m = a.length, n = b.length;
     if (!m || !n) return m || n;

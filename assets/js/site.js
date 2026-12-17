@@ -367,12 +367,7 @@ const META_PIXEL_ID = "";          // Pixel da Meta, ex.: "123456789012345"
      Os cartões escritos no HTML ficam como reserva (sem JS,
      buscadores, ou se o arquivo não carregar).
      ======================================================= */
-  const FONTE_IMOVEIS = "/api/imoveis";
-  const FONTE_RESERVA = "assets/data/imoveis.json";
-  const carregarImoveis = () =>
-    fetch(FONTE_IMOVEIS, { cache: "no-cache" })
-      .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
-      .catch(() => fetch(FONTE_RESERVA).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }));
+  const FONTE_IMOVEIS = "assets/data/imoveis.json";
   // ordem do arquivo: o 1º destaque vai para a foto grande, o 2º e o 3º para os cartões
   const principalIm = $("[data-im-principal]");
   const gradeIm = $("[data-im-grade]");
@@ -389,7 +384,8 @@ const META_PIXEL_ID = "";          // Pixel da Meta, ex.: "123456789012345"
             ${grande ? `<span class="im-ver">Ver imóvel <svg class="i" aria-hidden="true"><use href="#i-seta"/></svg></span>` : `<span class="im-mais" aria-hidden="true"><svg class="i"><use href="#i-mais"/></svg></span>`}
           </a>`;
     };
-    carregarImoveis()
+    fetch(FONTE_IMOVEIS, { cache: "no-cache" })
+      .then((r) => (r.ok ? r.json() : Promise.reject(r.status)))
       .then((d) => {
         const lista = (Array.isArray(d) ? d : d.imoveis || [])
           .filter((m) => m && m.id && m.ativo !== false && m.destaque === true && (m.fotos || [])[0]);
