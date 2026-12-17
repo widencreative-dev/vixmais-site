@@ -15,7 +15,7 @@ As páginas carregam `site.min.css`, `site.min.js` e (a de imóveis) `imoveis.mi
     node build.mjs
 
 ## Publicar
-- Suba tudo, inclusive o `.htaccess` (compressão e cache em Apache/LiteSpeed). O site atual é WordPress: guarde um backup antes de trocar.
+- Publicação na Vercel: veja "Publicar na Vercel" mais abaixo, na seção do painel. Cache e cabeçalhos ficam no `vercel.json` (o `.htaccess` foi removido).
 - As imagens ficam 1 ano em cache. Para trocar uma imagem, salve com outro nome.
 
 ## Foto do hero
@@ -97,17 +97,29 @@ Para tirar uma captura de tela com tudo já visível, abra com `?estatico` no fi
 ## Servidor local
 O `serve.json` deixa o `npx serve -l 4321 .` abrir `index.html` em `/` sem trocar os links `.html?imovel=` (a configuração padrão do serve apagava o `?imovel=` ao redirecionar). Não afeta a Locaweb.
 
-## Painel admin (`/admin`)
-Endereço: **vixmaisimoveis.com.br/admin**. Feito em PHP, na mesma hospedagem do site, sem banco de dados: o painel grava o `assets/data/imoveis.json` que o site já lê, e as fotos em `assets/img/imoveis/enviadas/`.
+## Painel admin (`/admin`) · na Vercel
+Endereço: **vixmaisimoveis.com.br/admin**. A interface (`admin/painel.js` e `painel.css`) é estática. A API é uma função Node em `api/admin.js` (chamada pelo painel em `/admin/api.php`, por um rewrite do `vercel.json`). O código compartilhado fica em `api/_lib/nucleo.js`.
 
-**O que dá para fazer:** cadastrar, editar, esconder (sem apagar) e excluir imóveis; enviar várias fotos de uma vez, escolher a capa e a ordem; marcar destaque e lançamento; mudar a ordem com ↑ ↓ (os 3 primeiros destaques vão para a página inicial: foto grande, cartão 1, cartão 2); trocar a senha. Imóvel novo entra no topo da lista.
-**Cidade e bairro:** escolhidos de uma lista com os já cadastrados; o bairro depende da cidade. Ao digitar uma cidade ou bairro novo, o painel avisa se já existe um igual ou parecido ("Sera" × "Serra") e oferece usar o existente. O servidor também junta grafias que só mudam em maiúscula, acento ou espaço.
+**Onde ficam os dados** (a Vercel não grava em disco):
+| O quê | Onde |
+|---|---|
+| Imóveis, usuários, sessões, tentativas de login e as 40 últimas cópias | Redis (Upstash), pela integração da Vercel |
+| Fotos enviadas pelo painel | Vercel Blob (loja **pública**), pasta `imoveis/` |
+| Imóveis iniciais (semente) | `assets/data/imoveis.json`: só é usado enquanto o Redis está vazio e como reserva se a API cair |
 
-**Primeiro acesso:** abra `/admin` e informe a chave de configuração (está em `admin/config.php`, campo `chave_configuracao`), nome, e-mail e senha (mínimo 10 caracteres). Depois que a primeira conta existe, essa tela fecha, mesmo com a chave.
+O site lê os imóveis em `/api/imoveis` (só os ativos; cache de 15 s no CDN, então uma mudança no painel aparece em até ~15 s, sem novo deploy). `assets/data/imoveis.json` **não é mais atualizado pelo painel**: depois do primeiro salvamento ele fica desatualizado, e serve só de reserva.
 
-**Segurança:** senha guardada com hash (`password_hash`); sessão com cookie HttpOnly/SameSite=Strict que expira em 8 h sem uso; token CSRF em toda mudança; 5 senhas erradas bloqueiam o IP por 15 min; o painel não abre dentro de outro site; `noindex` para o Google. As fotos são reprocessadas no servidor (o arquivo enviado nunca fica como veio) e a pasta delas não executa scripts. `admin/inc/`, `admin/dados/` e `admin/config.php` não abrem pelo navegador (`.htaccess`).
-**Cópias de segurança:** antes de cada mudança, o `imoveis.json` anterior é copiado para `admin/dados/copias/` (ficam as 40 últimas). Para voltar uma versão, copie uma delas por cima de `assets/data/imoveis.json`.
+**O que dá para fazer:** igual ao painel antigo: cadastrar, editar, esconder e excluir imóveis; enviar várias fotos, escolher a capa e a ordem; destaque e lançamento; ordem com ↑ ↓ (os 3 primeiros destaques vão para a página inicial); trocar a senha. Cidade e bairro são escolhidos de uma lista, com aviso de grafia parecida.
 
-**Requisitos da hospedagem:** PHP 8.1 ou mais novo, extensão GD com WebP (sem WebP, salva em JPG), Apache com `.htaccess` liberado. O PHP precisa poder gravar em `assets/data/`, `assets/img/imoveis/enviadas/` e `admin/dados/`. Em Nginx, as regras dos `.htaccess` precisam ir para a configuração do servidor.
-**Não vão para o GitHub:** `admin/dados/usuarios.json`, `tentativas.json` e `copias/` (ver `admin/dados/.gitignore`). Ao publicar por FTP depois que o painel estiver em uso, **não sobrescreva** `assets/data/imoveis.json` nem `assets/img/imoveis/enviadas/` do servidor, senão os cadastros feitos lá se perdem.
-**Testado em 2026-12-16** com PHP 8.3 (servidor embutido, numa cópia do site): primeiro acesso, login, bloqueio após 5 senhas erradas, CSRF, cadastro com foto pela tela, edição, ordem, esconder, exclusão (apaga a foto), foto falsa recusada e foto de fora do site recusada. As regras dos `.htaccess` não foram testadas, porque o servidor embutido do PHP não lê `.htaccess`: depois de subir, confira que `/admin/dados/usuarios.json` e `/admin/config.php` dão erro 403.
+**Segurança:** senha com scrypt; sessão em cookie HttpOnly/Secure/SameSite=Strict (registro no Redis, expira em 8 h sem uso; o token troca ao entrar e ao sair); token CSRF em toda mudança; 5 senhas erradas bloqueiam o IP por 15 min; CSP restritivo e `noindex` no `/admin`; fotos reprocessadas no servidor (`sharp`: gira pelo EXIF, reduz para 1600 px e converte para WebP); só entram fotos do próprio site ou do Blob da Vix+. As gravações têm trava no Redis, então dois admins salvando juntos não perdem edição.
+
+### Publicar na Vercel (uma vez)
+1. Importe o repositório `widencreative-dev/vixmais-site` na Vercel (framework: *Other*, sem build command e sem output directory).
+2. Em **Storage**, crie e conecte ao projeto: **Upstash Redis** (Marketplace) e **Blob** com acesso **público**. Isso cria sozinho as variáveis `KV_REST_API_URL`, `KV_REST_API_TOKEN` e `BLOB_READ_WRITE_TOKEN`.
+3. Em **Settings → Environment Variables**, crie `CHAVE_CONFIGURACAO` com um texto longo e aleatório (ex.: `openssl rand -hex 16`). **Não coloque essa chave no Git.**
+4. Faça o deploy, abra `/admin` e crie a conta (chave, nome, e-mail e senha de no mínimo 10 caracteres). Depois disso a tela de primeiro acesso fecha, mesmo com a chave. Se quiser, apague `CHAVE_CONFIGURACAO` em seguida.
+5. Em **Domains**, adicione `vixmaisimoveis.com.br` e `www` e aponte o DNS como a Vercel indicar. O site atual é WordPress: guarde um backup antes de trocar.
+6. Confira em produção: `/admin` abre e entra; enviar uma foto e salvar um imóvel; o imóvel aparece em `/imoveis.html` em até ~15 s.
+
+Rodar local: `npx vercel dev` (precisa de `vercel link` e `vercel env pull` para trazer as variáveis). Com `npx serve .` o site abre, mas `/api/*` não existe: ele cai na reserva `assets/data/imoveis.json` e o painel não funciona.
+**Limite:** a Vercel aceita ~4,5 MB por envio. O painel reduz a foto no navegador antes de enviar, então isso não costuma aparecer.

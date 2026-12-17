@@ -1,9 +1,0 @@
-# Painel Vix+
-Options -Indexes
-DirectoryIndex index.php
-<FilesMatch "^(config\.php)$">
-  Require all denied
-</FilesMatch>
-<IfModule mod_headers.c>
-  Header set X-Robots-Tag "noindex, nofollow"
-</IfModule>

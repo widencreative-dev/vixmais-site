@@ -9,7 +9,12 @@
 // De onde vêm os imóveis. Hoje é um arquivo JSON; quando o painel admin
 // existir, troque por uma URL da API que devolva o mesmo formato
 // ({ "imoveis": [ ... ] }, campos descritos no LEIAME.md).
-const FONTE_IMOVEIS = "assets/data/imoveis.json";
+const FONTE_IMOVEIS = "/api/imoveis";
+const FONTE_RESERVA = "assets/data/imoveis.json";
+const carregarImoveis = () =>
+  fetch(FONTE_IMOVEIS, { cache: "no-cache" })
+    .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .catch(() => fetch(FONTE_RESERVA).then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); }));
 const WHATSAPP = "5527998052457";
 
 (function () {
@@ -538,8 +543,7 @@ const WHATSAPP = "5527998052457";
   }
 
   /* ---------- carregar ---------- */
-  fetch(FONTE_IMOVEIS, { cache: "no-cache" })
-    .then((r) => { if (!r.ok) throw new Error(r.status); return r.json(); })
+  carregarImoveis()
     .then((d) => {
       imoveis = (Array.isArray(d) ? d : d.imoveis || []).filter((m) => m && m.id && m.ativo !== false);
       // "Serra", "serra " e "SERRA" viram a mesma cidade (vale a primeira grafia);
