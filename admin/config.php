@@ -6,5 +6,6 @@
    acesso fica fechado, mesmo com a chave.
    ========================================================= */
 return [
-    'chave_configuracao' => '2f3f7c98b69c108190b4641c',
+    // vem da variável de ambiente CHAVE_CONFIGURACAO (não guarde a chave no Git)
+    'chave_configuracao' => (string)(getenv('CHAVE_CONFIGURACAO') ?: ''),
 ];

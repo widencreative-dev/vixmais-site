@@ -1,0 +1,26 @@
+# VPS da Widen: /opt/vixmais/docker-compose.yml
+# Hoje só abre em 127.0.0.1:8003 (acesso por túnel SSH). Para publicar com HTTPS,
+# descomente os labels do Traefik, troque o domínio e rode: docker compose up -d
+services:
+  vixmais:
+    build: .
+    image: vixmais-site
+    container_name: vixmais
+    restart: unless-stopped
+    env_file: .env            # CHAVE_CONFIGURACAO=...
+    volumes:
+      - ./site:/var/www/html
+    ports:
+      - "127.0.0.1:8003:80"
+    mem_limit: 256m
+    # labels:
+    #   - traefik.enable=true
+    #   - traefik.http.routers.vixmais.rule=Host(`DOMINIO-AQUI`)
+    #   - traefik.http.routers.vixmais.entrypoints=websecure
+    #   - traefik.http.routers.vixmais.tls.certResolver=letsencrypt
+    #   - traefik.http.services.vixmais.loadbalancer.server.port=80
+    networks:
+      - WDNNET
+networks:
+  WDNNET:
+    external: true
